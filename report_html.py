@@ -7,7 +7,7 @@ All numbers come from report.py; this file only arranges them. Copy is written
 in professional written Chinese. Every metric carries a source — see
 references/sport-science.md. Nothing here is invented.
 """
-import argparse, json, math
+import argparse, json, math, os
 
 import i18n
 import report as core
