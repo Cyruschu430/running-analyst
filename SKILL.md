@@ -8,6 +8,18 @@ description: Use when turning a run FIT file into a report.
 Turn one activity `.fit` file into a sourced performance report. Works with any
 watch brand; no account, no upload.
 
+## Setup (first run only)
+
+This folder is the skill; the scripts live beside it.
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install fitdecode
+.venv/bin/python report_html.py run.fit --profile profile.json --out out/report.html
+```
+
+Run from this directory, or prefix the paths. If the venv is missing, make it
+before anything else — the only dependency is `fitdecode`.
+
 ## Before any analysis — ask these, in this order
 
 The report is only as good as the goal it is judged against. Ask **before**
