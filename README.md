@@ -25,8 +25,36 @@ segment is a place where terrain cost you more than your own history predicts.
 ## Install
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install fitdecode
+git clone https://github.com/Cyruschu430/running-analyst
+cd running-analyst && python3 -m venv .venv && .venv/bin/pip install fitdecode
 ```
+
+### Install it as an agent skill instead
+
+The repo root *is* the skill (`SKILL.md` + `references/`). Give the folder to
+your agent and it will run the pipeline for you — the intake interview, the
+report, the plan — instead of you remembering the commands.
+
+```bash
+# Hermes
+git clone https://github.com/Cyruschu430/running-analyst \
+  ~/.hermes/skills/productivity/running-analyst
+
+# Claude Code
+git clone https://github.com/Cyruschu430/running-analyst \
+  ~/.claude/skills/running-analyst
+
+# Cursor / anything else that takes a skill path: point it at the repo directory.
+```
+
+Then install the one dependency into a venv the skill can call:
+
+```bash
+cd <skill-dir> && python3 -m venv .venv && .venv/bin/pip install fitdecode
+```
+
+Ask it *"analyse this run"* and drop the `.fit`; it asks the twelve intake
+questions first, because a report without a goal is a guess.
 
 Only dependency: `fitdecode`. Everything else is the standard library.
 (`fitparse` fails on some vendor files; fitdecode is the tolerant one.)

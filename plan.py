@@ -528,6 +528,7 @@ def render_html(plan, prof, base_dir=".", lang="zh"):
 def export_pdf(plan, prof, out_pdf, lang="zh"):
     """HTML -> PDF via headless Chromium (already on this machine; no new dependency)."""
     import os, subprocess, tempfile
+    os.makedirs(os.path.dirname(os.path.abspath(out_pdf)), exist_ok=True)
     html = render_html(plan, prof, os.path.dirname(os.path.abspath(out_pdf)), lang)
     html_path = os.path.splitext(out_pdf)[0] + ".html"
     open(html_path, "w").write(html)
@@ -618,6 +619,7 @@ def main():
     today = dt.date.fromisoformat(a.today) if a.today else None
     plan = build(prof, rows, today)
     if a.out:
+        os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
         json.dump(plan, open(a.out, "w"), indent=2, ensure_ascii=False)
     if a.format in ("pdf", "html") or a.pdf:
         target = a.pdf or (a.outdir or "out/plan") + ".pdf"

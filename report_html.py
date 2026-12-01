@@ -735,6 +735,7 @@ def main():
     gj = route_features(recs, table, asc=asc)
     dem = json.load(open(a.dem_tiles)) if a.dem_tiles else None
     out = build(rep, prof, segs, gj, asc is not None, dem, a.lang)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     open(a.out, "w", encoding="utf-8").write(out)
     print(f"wrote {a.out} ({len(out)/1024:.0f} KB) · {len(segs)} km · "
           f"{len(gj['features'])} route segments")
